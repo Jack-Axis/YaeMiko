@@ -81,14 +81,29 @@ async def kukiadd(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 @gloggable
 async def kuki(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    update.effective_user
-    message = update.effective_message
-    msg = "Choose an option"
-    keyboard = InlineKeyboardMarkup(
+
+    if update.callback_query:
+        query = update.callback_query
+        await query.answer()
+
+        if query.data == "add_chat":
+            await query.edit_message_text("Enabled successfully❗️")
+
+        elif query.data == "rm_chat":
+            await query.edit_message_text("Disabled successfully❗️")
+
+        return
+
+    keyboard = InlineKeyboardMarkup([
         [
-            [InlineKeyboardButton(text="Enable", callback_data="add_chat({})")],
-            [InlineKeyboardButton(text="Disable", callback_data="rm_chat({})")],
+            InlineKeyboardButton("Enable", callback_data="add_chat"),
+            InlineKeyboardButton("Disable", callback_data="rm_chat"),
         ]
+    ])
+
+    await update.effective_message.reply_text(
+        "Choose an option",
+        reply_markup=keyboard
     )
     await message.reply_text(
         msg,
