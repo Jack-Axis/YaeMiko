@@ -3,7 +3,7 @@
 
 # <============================================== IMPORTS =========================================================>
 from aiohttp import ClientSession
-from httpx import AsyncClient, Timeout
+from httpx import *
 from Python_ARQ import ARQ
 
 # <=============================================== SETUP ========================================================>
